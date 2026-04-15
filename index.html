@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OR Simulation Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+    
+    <div class="dashboard">
+        <nav class="sidebar glass">
+            <h2>OR Sim<span>Pro</span></h2>
+            <ul>
+                <li class="active" onclick="switchTab('prob1')">🎲 Dice Experiment</li>
+                <li onclick="switchTab('prob2')">⏳ Queueing (M/M/1)</li>
+                <li onclick="switchTab('prob3')">📦 Inventory Demand</li>
+            </ul>
+        </nav>
+        
+        <main class="content glass">
+            <!-- Problem 1 -->
+            <section id="prob1" class="tab-content active">
+                <header>
+                    <h1>Dice-Throwing Experiment</h1>
+                    <p>Simulating the probability of two six-sided dice rolling a sum of 7.</p>
+                </header>
+                <div class="controls">
+                    <div class="input-group">
+                        <label>Number of Trials</label>
+                        <input type="number" id="trials-input" value="100000">
+                    </div>
+                    <button class="btn primary" onclick="runDiceSim()">Run Simulation</button>
+                </div>
+                <div class="results glass-sub" id="res-prob1">
+                    <p class="placeholder">Results will appear here...</p>
+                </div>
+            </section>
+
+            <!-- Problem 2 & 4 -->
+            <section id="prob2" class="tab-content">
+                <header>
+                    <h1>Single-Server Queue (M/M/1)</h1>
+                    <p>Comparing simulated waiting times with analytical results.</p>
+                </header>
+                <div class="controls">
+                    <div class="input-group">
+                        <label>Arrival Rate (λ)</label>
+                        <input type="number" id="arr-rate" value="3" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Service Rate (μ)</label>
+                        <input type="number" id="srv-rate" value="4" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>Customers</label>
+                        <input type="number" id="cust-num" value="50000">
+                    </div>
+                    <button class="btn primary" onclick="runQueueSim()">Run Simulation</button>
+                </div>
+                <div class="results glass-sub" id="res-prob2">
+                    <p class="placeholder">Results will appear here...</p>
+                </div>
+            </section>
+
+            <!-- Problem 3 -->
+            <section id="prob3" class="tab-content">
+                <header>
+                    <h1>Inventory Demand Simulation</h1>
+                    <p>Simulating daily demand following a discrete probability distribution.</p>
+                </header>
+                <div class="controls">
+                    <div class="input-group">
+                        <label>Number of Days</label>
+                        <input type="number" id="days-input" value="10">
+                    </div>
+                    <button class="btn primary" onclick="runInventorySim()">Run Simulation</button>
+                </div>
+                <div class="results glass-sub table-container" id="res-prob3">
+                    <p class="placeholder">Results will appear here...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
